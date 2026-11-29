@@ -21,6 +21,7 @@ export default function Tasks() {
     const [subTask, setSubTask] = useState("");
     const [title, setTitle] = useState("");
     const [showLoading, setShowLoading] = useState(false);
+    const [showMessage, setShowMessage] = useState(false);
 
   useEffect(() => {
     if(!user){
@@ -127,6 +128,12 @@ details: array,
 setShowLoading(false)
 setArray([])
 setTitle("")
+setShowModal(false)
+setShowMessage(true)
+setTimeout(() => {
+  setShowMessage(false)
+}, 3000)
+
 console.log("done")
                }}
              >
@@ -136,6 +143,9 @@ console.log("done")
         </div>
            
         </Modal>)}
+        <p className="success-message"
+        style={{right: showMessage? "10vw" : "100vw"}}
+        >Task added successfully <i className="fa-solid fa-check"></i></p>
       </section>
 <section className="tasks-wrapper">
         {/* all taska */}
