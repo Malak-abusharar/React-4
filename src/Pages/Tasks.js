@@ -11,6 +11,7 @@ import { Link} from "react-router-dom";
 import Modal from "shared/Modal.jsx";
 import { useState } from "react";
 import { doc, setDoc } from "firebase/firestore";
+import ReactLoading from 'react-loading';
 
 export default function Tasks() {
       let navigate = useNavigate();
@@ -19,6 +20,7 @@ export default function Tasks() {
     const [array, setArray] = useState([]);
     const [subTask, setSubTask] = useState("");
     const [title, setTitle] = useState("");
+    const [showLoading, setShowLoading] = useState(false);
 
   useEffect(() => {
     if(!user){
@@ -115,18 +117,21 @@ navigate("/")
                onClick={ async (eo) => {
             eo.preventDefault();
             console.log("waiting")
+            setShowLoading(true)
             const idTask = new Date().getTime();
             await setDoc(doc(db, user.uid, `${idTask}`), {
 id: idTask,
 titleTask: title,
 details: array,
 });
+setShowLoading(false)
 setArray([])
 setTitle("")
 console.log("done")
                }}
              >
-               Submit
+     {showLoading ? <ReactLoading type={"spin"} color={"white"} height={20} width={20} /> : "Submit"}
+
              </button>
         </div>
            
