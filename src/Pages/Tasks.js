@@ -18,7 +18,7 @@ export default function Tasks() {
     const [showModal, setShowModal] = useState(false);
     const [array, setArray] = useState([]);
     const [subTask, setSubTask] = useState("");
-    const [tilte, setTitle] = useState("");
+    const [title, setTitle] = useState("");
 
   useEffect(() => {
     if(!user){
@@ -88,6 +88,7 @@ navigate("/")
                required
                placeholder="task"
                type="text"
+               value={title}
              />
              <div className="sub-task">
               <input
@@ -115,11 +116,13 @@ navigate("/")
             eo.preventDefault();
             console.log("waiting")
             const idTask = new Date().getTime();
-            await setDoc(doc(db, "Malak", `${idTask}`), {
+            await setDoc(doc(db, user.uid, `${idTask}`), {
 id: idTask,
-titleTask: tilte,
+titleTask: title,
 details: array,
 });
+setArray([])
+setTitle("")
 console.log("done")
                }}
              >
