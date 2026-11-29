@@ -2,7 +2,7 @@ import Header from "../component/Header.js";
 import Footer from "../component/Footer.js";
 import { useEffect } from 'react';
 import { useNavigate } from "react-router";
-import { auth } from "../firebase/Config.js";
+import { auth, db } from "../firebase/Config.js";
 import { Helmet } from "react-helmet-async";
 import { useAuthState } from "react-firebase-hooks/auth";
 import "./Tasks.css";
@@ -10,12 +10,15 @@ import { FaPlus } from "react-icons/fa6";
 import { Link} from "react-router-dom";
 import Modal from "shared/Modal.jsx";
 import { useState } from "react";
+import { doc, setDoc } from "firebase/firestore";
+
 export default function Tasks() {
       let navigate = useNavigate();
   const [user, loading, error] = useAuthState(auth);
     const [showModal, setShowModal] = useState(false);
     const [array, setArray] = useState([]);
     const [subTask, setSubTask] = useState("");
+    const [tilte, setTitle] = useState("");
 
   useEffect(() => {
     if(!user){
@@ -80,7 +83,7 @@ navigate("/")
         <div className="task-modal">
            <input
                onChange={(eo) => {
-                 
+                 setTitle(eo.target.value)
                }}
                required
                placeholder="task"
@@ -108,8 +111,16 @@ navigate("/")
              )
              )}
              <button
-               onClick={(eo) => {
+               onClick={ async (eo) => {
             eo.preventDefault();
+            console.log("waiting")
+            const idTask = new Date().getTime();
+            await setDoc(doc(db, "Malak", `${idTask}`), {
+id: idTask,
+titleTask: tilte,
+details: array,
+});
+console.log("done")
                }}
              >
                Submit
