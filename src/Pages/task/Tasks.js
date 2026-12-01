@@ -7,11 +7,10 @@ import { Helmet } from "react-helmet-async";
 import { useAuthState } from "react-firebase-hooks/auth";
 import "./Tasks.css";
 import { FaPlus } from "react-icons/fa6";
-import { Link } from "react-router-dom";
-
 import { useState } from "react";
 import { doc, setDoc } from "firebase/firestore";
 import TaskModal from "./TaskModal.jsx";
+import AllTaskSection from "./AllTaskSection.jsx";
 
 export default function Tasks() {
   let navigate = useNavigate();
@@ -142,18 +141,7 @@ export default function Tasks() {
             </section>
             <section className="tasks-wrapper">
               {/* all taska */}
-              <section className="flex all-task">
-                <article dir="auto" className="one-task">
-                  <Link to="/edit-task">
-                    <h2>New Tasks</h2>
-                    <ul>
-                      <li>Sub task 1</li>
-                      <li>Sub task 2</li>
-                    </ul>
-                    <p className="time">a day ago</p>
-                  </Link>
-                </article>
-              </section>
+              <AllTaskSection user={user}/>
             </section>
           </section>
         </main>
