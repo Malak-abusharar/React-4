@@ -27,10 +27,17 @@ export default function AllTaskSection({user}) {
     return(
       <article key={item.id} dir="auto" className="one-task">
               <Link to="/edit-task">
-                <h2>New Tasks</h2>
+                <h2>{item.data().titleTask}</h2>
                 <ul>
-                  <li>Sub task 1</li>
-                  <li>Sub task 2</li>
+                  {item.data().details.map((item, index) => {
+                    if(index < 2){
+                    return(
+                      <li>{item}</li>
+                    )}else{
+                      return false;
+                    }
+                  }
+                  )}
                 </ul>
                 <p className="time">a day ago</p>
               </Link>

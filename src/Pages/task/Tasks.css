@@ -49,6 +49,7 @@
   text-align: center;
   gap: 10px;
   transition: 0.3s;
+  position: relative;
 }
 .task .all-task .one-task:hover{
   border: 3px solid rgb(172, 170, 170);
@@ -67,8 +68,11 @@
 }
 .task .all-task .one-task .time{
   font-size: 12px;
-  text-align: right;
-  margin-right: 10px;
+  /* text-align: right;
+  margin-right: 10px; */
+  position: absolute;
+  right: 15px;
+  bottom: 15px;
 }
 /* modal*/
 .task-modal{
