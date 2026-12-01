@@ -30,10 +30,14 @@ export default function Tasks() {
   });
   const closeModal = () => {
     setShowModal(false);
+    setTitle("");
+    setArray([]);
   };
   const addBTN = (eo) => {
     eo.preventDefault();
+    if(!array.includes(subTask)){
     array.push(subTask);
+  }
     console.log(array);
     setSubTask("");
   };
@@ -52,6 +56,7 @@ export default function Tasks() {
       id: idTask,
       titleTask: title,
       details: array,
+      completed: false
     });
     setShowLoading(false);
     setArray([]);
