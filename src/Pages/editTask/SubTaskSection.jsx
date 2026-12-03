@@ -2,7 +2,7 @@ import { db } from "../../firebase/Config.js";
 import { useDocument } from "react-firebase-hooks/firestore";
 import Moment from 'react-moment';
 import { doc, updateDoc } from "firebase/firestore";
-export default function SubTaskSection({user, id, completedCheckbox}) {
+export default function SubTaskSection({user, id, completedCheckbox, trashIcon}) {
 const [value, loading, error] = useDocument(doc(db, user.uid, id));
   if (loading) {
       return (
@@ -43,7 +43,11 @@ const [value, loading, error] = useDocument(doc(db, user.uid, id));
               return(
               <li key={item} className="card-task flex">
                   <p>{item}</p>
-                    <i className="fas fa-trash"></i>
+                    <i className="fas fa-trash"
+                    onClick={() => {
+                      trashIcon(item)
+                    }
+                    }></i>
               </li>
           )  }  )}
           </ul>
