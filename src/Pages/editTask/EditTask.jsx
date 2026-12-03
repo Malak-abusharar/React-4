@@ -7,9 +7,10 @@ import { useAuthState } from "react-firebase-hooks/auth";
 import TitleSection from "./TitleSection";
 import SubTaskSection from "./SubTaskSection";
 import ButtonSection from "./ButtonSection";
-
+import { useParams } from "react-router";
 const EditTask = () => {
     const [user, loading, error] = useAuthState(auth);
+          let {stringId} = useParams();
     if (loading) {
       return (
         <div>
@@ -37,12 +38,12 @@ const EditTask = () => {
       <Header />
       <div className="edit-task">
        {/* title  */}
-      <TitleSection user={user}/>
+      <TitleSection user={user} id={stringId}/>
        {/* sub task */}
-<SubTaskSection user={user}/>
+<SubTaskSection user={user} id={stringId}/>
 
        {/* buttons */}
-<ButtonSection user={user}/>
+<ButtonSection user={user} id={stringId}/>
       </div>
       <Footer />
     </div>
