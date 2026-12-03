@@ -1,8 +1,8 @@
 
 import { db } from "../../firebase/Config.js";
 import { useDocument } from "react-firebase-hooks/firestore";
-import { doc } from "firebase/firestore";
-export default function TitleSection({user, id}) {
+import { doc, updateDoc } from "firebase/firestore";
+export default function TitleSection({user, id, titleInput}) {
 const [value, loading, error] = useDocument(doc(db, user.uid, id));
   if (loading) {
       return (
@@ -26,6 +26,11 @@ const [value, loading, error] = useDocument(doc(db, user.uid, id));
               defaultValue={value.data().titleTask}
               className="title-input center"
               type="text"
+              onChange={ async(eo) => {
+                titleInput(eo)
+
+              }
+              }
             />
             <i className="fas fa-edit"></i>
           </h1>
