@@ -1,8 +1,8 @@
 import { db } from "../../firebase/Config.js";
 import { useDocument } from "react-firebase-hooks/firestore";
-import { doc } from "firebase/firestore";
 import Moment from 'react-moment';
-export default function SubTaskSection({user, id}) {
+import { doc, updateDoc } from "firebase/firestore";
+export default function SubTaskSection({user, id, completedCheckbox}) {
 const [value, loading, error] = useDocument(doc(db, user.uid, id));
   if (loading) {
       return (
@@ -24,7 +24,16 @@ const [value, loading, error] = useDocument(doc(db, user.uid, id));
           <div className="parent-time">
             <p className="time">Created: <Moment fromNow ago date={value.data().id}/></p>
             <div>
-              <input checked={value.data().completed} id="checkbox" type="checkbox" />
+              <input 
+            onChange={ async (eo) => {
+            completedCheckbox(eo)
+            
+            }
+            
+
+            }
+              checked={value.data().completed}
+              id="checkbox" type="checkbox" />
               <label htmlFor="checkbox">Completed </label>
             </div>
           </div>
