@@ -1,12 +1,28 @@
-import { useCollection } from "react-firebase-hooks/firestore";
-import { collection } from "firebase/firestore";
 import { db } from "../../firebase/Config.js";
+import { useDocument } from "react-firebase-hooks/firestore";
+import { doc } from "firebase/firestore";
+import Moment from 'react-moment';
 export default function SubTaskSection({user, id}) {
-      const [value, loading, error] = useCollection(collection(db, user.uid));
+const [value, loading, error] = useDocument(doc(db, user.uid, id));
+  if (loading) {
+      return (
+        <div>
+          <p>Loading...</p>
+        </div>
+      );
+    }
+    if (error) {
+      return (
+        <div>
+          <p>Error: {error.message}</p>
+        </div>
+      );
+    }
+    if(value){
   return (
        <section className="sub-task mtt">
           <div className="parent-time">
-            <p className="time">Created: 10 days ago</p>
+            <p className="time">Created: <Moment fromNow ago date={value.data().id}/></p>
             <div>
               <input id="checkbox" type="checkbox" />
               <label htmlFor="checkbox">Completed </label>
@@ -14,16 +30,15 @@ export default function SubTaskSection({user, id}) {
           </div>
 
           <ul>
-            <li className="card-task flex">
-              <p> Sub task 1 </p>
-              <i className="fas fa-trash"></i>
-            </li>
-
-            <li className="card-task flex">
-              <p> Sub task 2 </p>
-              <i className="fas fa-trash"></i>
-            </li>
+            {value.data().details.map((item) => {
+              return(
+              <li key={item} className="card-task flex">
+                  <p>{item}</p>
+                    <i className="fas fa-trash"></i>
+              </li>
+          )  }  )}
           </ul>
         </section>
   )
+  }
 }
