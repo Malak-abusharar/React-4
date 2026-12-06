@@ -43,13 +43,10 @@ details: arrayRemove(item),
 
           }
           //BTNS Section
-          const addMoreBTN = () => {
-            
-          }
           const deleteBTN = async () => {
             setShowData(true);
             await deleteDoc(doc(db, user.uid, stringId));
-            navigate("/Tasks");
+            navigate("/Tasks", {replace: true });
 
           }
           
