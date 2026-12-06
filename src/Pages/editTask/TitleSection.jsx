@@ -1,7 +1,7 @@
 
 import { db } from "../../firebase/Config.js";
 import { useDocument } from "react-firebase-hooks/firestore";
-import { doc, updateDoc } from "firebase/firestore";
+import { doc, updateDoc, deleteField } from "firebase/firestore";
 export default function TitleSection({user, id, titleInput}) {
 const [value, loading, error] = useDocument(doc(db, user.uid, id));
   if (loading) {
@@ -34,6 +34,15 @@ const [value, loading, error] = useDocument(doc(db, user.uid, id));
             />
             <i className="fas fa-edit"></i>
           </h1>
+          <button className="delete" onClick={async() => {
+            console.log("delete waiting")
+            await updateDoc(doc(db, user.uid, id), {
+titleTask: deleteField()
+});
+            console.log("delete done")
+
+          }
+          }>Delete Title</button>
         </section>
   )    }
 
