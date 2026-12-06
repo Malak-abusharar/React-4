@@ -9,9 +9,14 @@ import SubTaskSection from "./SubTaskSection";
 import ButtonSection from "./ButtonSection";
 import { useParams } from "react-router";
 import { db } from "../../firebase/Config.js";
-import { arrayRemove, doc, updateDoc } from "firebase/firestore";
+import { useNavigate } from "react-router";
+import { useState } from "react";
+import { arrayRemove, doc, updateDoc, deleteDoc } from "firebase/firestore";
 const EditTask = () => {
     const [user, loading, error] = useAuthState(auth);
+      let navigate = useNavigate();
+        const [showData, setShowData] = useState(false);
+  
           let {stringId} = useParams();
           //Tite Section
           const titleInput = async (eo) => {
@@ -41,8 +46,11 @@ details: arrayRemove(item),
           const addMoreBTN = () => {
             
           }
-          const deleteBTN = () => {
-            
+          const deleteBTN = async () => {
+            setShowData(true);
+            await deleteDoc(doc(db, user.uid, stringId));
+            navigate("/Tasks");
+
           }
           
           
@@ -71,7 +79,9 @@ details: arrayRemove(item),
         <title>Edit Task Pges</title>
       </Helmet>
       <Header />
-      <div className="edit-task">
+      {showData? (
+        <main><p>loading</p></main>
+      ) : (  <div className="edit-task">
        {/* title  */}
       <TitleSection user={user} id={stringId} titleInput={titleInput}/>
        {/* sub task */}
@@ -80,8 +90,9 @@ completedCheckbox={completedCheckbox}
 trashIcon={trashIcon}/>
 
        {/* buttons */}
-<ButtonSection user={user} id={stringId}/>
-      </div>
+<ButtonSection user={user} id={stringId} deleteBTN={deleteBTN}/>
+      </div>)}
+    
       <Footer />
     </div>
   );
